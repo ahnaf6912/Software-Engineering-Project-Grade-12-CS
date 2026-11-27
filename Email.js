@@ -7,6 +7,8 @@ class Email {
     this.num_email_daily = 5;
     this.emailtype = [Leave,Drunk,Partnership,Complaints,Promotion]
     this.currentType = ""; 
+    this.email_list = [];
+    
   }
 
 
@@ -114,34 +116,26 @@ email_effect(outcome,employee_data){
   else if (outcome === "deny_leave"){
     Employee.happiness -= 10;
     }
-  else if (outcome === "ignore_drunk"){
-    
+  else if (outcome === "warn_drunk"){
+    Employee.productivity -=5;
+    Employee.happiness -=5;
   }
+  else if (outcome === "accept_partnership"){
+    Employee.performance += 5;
+  }
+  else if (outcome === "fix_complaint"){
+    Employee.happiness += 10;
+  }
+  else if (outcome === "ignore_complaint"){
+    Employee.happiness -= 10;
+  }
+  else if (outcome === "comfirm_promotion"){
+    Employee.happiness += 20;
+    Employee.productivity += 10;
+    Employee.performance += 10;
+    Employee.accept_promotion();
+  }
+  }
+
+
 }
-
-
-
-
-
-
-      
-    
-}
-  
-
-
-
-
-  
-
-
-  
-
-
-
-
-
-
-
-
-  
