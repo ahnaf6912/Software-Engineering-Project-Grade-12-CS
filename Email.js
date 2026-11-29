@@ -111,7 +111,7 @@ class Email {
       if (command === "ignore") {
         reply = `You have ignored ${employee.name}'s message.`;
       } else if (command === "warn") {
-        // Employee has no method for this, so adjust stats directly
+        // Employe class needs a happiness method to impletment here
         employee.happiness = max(0, employee.happiness - 1);
         employee.productivity = min(10, employee.productivity + 1);
         reply = `To: ${employee.name} - Please keep your messages professional.`;
