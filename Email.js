@@ -128,14 +128,10 @@ class Email {
     }
 
     // invalid command: keep the email open and tell the user the options
-    if (reply === null) {
-      let options = this.getCommands(this.currentType).map(c => `'${c}'`).join(" or ");
-      return `Invalid command. Type ${options}.`;
+ if (reply === null) {
+      return "Invalid command. Type " + this.getCommands(this.currentType).join(" or ");
     }
 
-    // valid command: email is done
     this.currentType = "";
-    this.currentEmployee = null;
     return reply;
-  }
 }
