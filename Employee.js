@@ -1,86 +1,140 @@
-'use strict'
-class Employee extends Person{
-  constructor(personOrName, ageOrJobTitle, nationality, jobTitle){
-    if (typeof personOrName === "object"){
-      super(personOrName.name, personOrName.age, personOrName.nationality)
-      this.jobTitle = ageOrJobTitle
-    }
-    else {
-      super(personOrName, ageOrJobTitle, nationality)
-      this.jobTitle = jobTitle
-    }
-    this.happiness = round(random(11))
-    this.productivity = round(random(11))
-    this.performance = round(random(11))
-    this.leaveEnd = 0
-    this.taskAssigned = false
+'use strict';
+
+class Email {
+  constructor(Name) {
+    this.emailTypes = ["Leave Request", "Drunk", "Partnership", "Complaint", "Promotion Request"];
+    this.companies = ["Nova Tech", "BlueLeaf Inc.", "Orbit Logistics", "Pixel Forge"];
+    this.issues = ["the broken coffee machine", "too much overtime", "a rude coworker", "the noisy office", "low pay"];
+
+    this.currentType = "";        // type of the email that is open right now
+    this.currentEmployee = null;  // employee who sent it
+    this.currentCompany = "";     // company, for partnership emails
+
+    this.numEmailsDaily = 5;      // how many emails per day
+    this.emailsToday = 0;         // how many have been sent today
+    this.partnerships = 0;        // count of accepted partnership offers
+    this.name = random(employeeList);             // 
+    this.emailaddress = `${this.name}@gmail.com`;       //
+    this.currentType = random(this.emailTypes);         //
   }
 
-  assignTask(){
-    if (millis() < this.leaveEnd){
-      print(`${this.name} is currently on leave`)
+  // Call at the start of each day
+  newDay() {
+    this.emailsToday = 0;
+  }
+
+  // Picks a random employee and email type, returns the email as a string
+  nextEmail() {
+    if (this.emailsToday >= this.numEmailsDaily) {
+      return "No more emails today.";
     }
-    if (this.taskAssigned === true){
-      print(`${this.name} already has a task assigned`)
+
+    
+
+    // employees on leave don't send emails
+    if (millis() < employee.leaveEnd) {
+      return "No new emails right now.";
     }
-    this.taskAssigned = true
-    print(`${this.name} has been assigned a task`)
+
+    this.emailsToday++;
+    this.currentEmployee = this.name;
+
+    return this.createEmail(this.currentType, this.currentEmployee);
   }
 
-  getEmails(){
-    let inbox = []
-    if (this.happiness < 3){
-      inbox.push({
-        from: this.name,
-        type: "Complaint",
-        message: "I'm unhappy with the way things are, they need to improve or I will leave the company"
-      })
+  // Builds the email text
+  createEmail(type, employee) {
+    if (type === "Leave Request") {
+      return `Subject: Leave Request\nFrom: ${employee.name}\n\nHi Boss, I would like to request some time off.`;
     }
-    if (this.performance > 9){
-      inbox.push({
-        from: this.name,
-        type: "Promotion Request",
-        message: "I believe I've been performing really well so I would like a promotion from my current position"
-      })
+    if (type === "Promotion Request") {
+      return `Subject: Promotion Request\nFrom: ${employee.name}\n\nHi Boss, I believe I've been performing really well as ${employee.jobTitle}, so \nI would like to ask for a promotion.`;
     }
-    if (random() < 0.2 || this.productivity < 4){
-      inbox.push({
-        from: this.name,
-        type: "Leave Request",
-        message: "I would like to ask for leave"
-      })
+    if (type === "Complaint") {
+      return `Subject: Complaint\nFrom: ${employee.name}\n\nHi Boss, I would like to complain about ${random(this.issues)}.`;
     }
-    return inbox
-  }
-  
-  denyPromotion() {
-    this.happiness = max(0, this.happiness - 2);
-    print(`${this.name} was denied a promotion. Happiness dropped to ${this.happiness}.`);
-  }
-
-  ingnoreComplaint() {
-    this.happiness = max(0, this.happiness - 1.5)
-    print(`${this.name}'s complaint was ignored, happiness dropped to ${this.happiness}'`)
+    if (type === "Drunk") {
+      return `Subject: u UPPPP?!?\nFrom: ${employee.name}\n\nIMMMA telL Yuo thAt yuer duh woRst BOSs i HaVE,\n U wOn't GEt ofF mY ASs FoR nOT dOINg worK, I hOpe U .....`;
+    }
+    // Partnership (comes from a company, not an employee)
+    this.currentCompany = random(this.companies);
+    return `Subject: Partnership\nFrom: ${this.currentCompany}\n\nHello, we would love to partner with your company.`;
   }
 
-  denyLeave() {
-    this.happiness = max(0, this.happiness - 1)
-    print(`${this.name}'s leave request was denied, happiness dropped to ${this.happiness}`)
+  // valid commands for each email type
+  getCommands(type) {
+    if (type === "Leave Request") return ["yes", "no"];
+    if (type === "Promotion Request") return ["accept", "decline"];
+    if (type === "Complaint") return ["fix", "ignore"];
+    if (type === "Drunk") return ["ignore", "warn"];
+    if (type === "Partnership") return ["accept", "decline"];
+    return [];
   }
 
-  givePromotion() {
-    this.happiness = max(10, this.happiness + 2)
-    print(`${this.name} was promoted, happiness rose to ${this.happiness}`)
-  }
+  // Pass in whatever the user typed. Returns the reply text.
+  reply(userInput) {
+    if (this.currentType === "") return "There is no email to reply to.";
 
-  addressComplaint() {
-    this.happiness = max(10, this.happiness + 1.5)
-    print(`${this.name}'s complaint was addressed, happiness rose to ${this.happiness}`)
-  }
+    let command = userInput.trim().toLowerCase();
+    let employee = this.currentEmployee;
+    let reply = null;
 
-  giveLeave() {
-    this.happiness = max(10, this.happiness + 1)
-    this.leaveEnd = millis() + 60000
-    print(`${this.name}'s leave was approved, happiness rose to ${this.happiness}`)
-  }
+    if (this.currentType === "Leave Request") {
+      if (command === "yes") {
+        employee.giveLeave();
+        reply = `To: ${employee.name} - Your leave has been approved.`;
+      } else if (command === "no") {
+        employee.denyLeave();
+        reply = `To: ${employee.name} - Your leave has not been approved.`;
+      }
+    }
+
+    else if (this.currentType === "Promotion Request") {
+      if (command === "accept") {
+        employee.givePromotion();
+        reply = `To: ${employee.name} - We have decided that you will be promoted.`;
+      } else if (command === "decline") {
+        employee.denyPromotion();
+        reply = `To: ${employee.name} - We have decided that you will not be promoted.`;
+      }
+    }
+
+    else if (this.currentType === "Complaint") {
+      if (command === "fix") {
+        employee.addressComplaint();
+        reply = `To: ${employee.name} - We will fix this problem ASAP.`;
+      } else if (command === "ignore") {
+        employee.ingnoreComplaint();
+        reply = `You have ignored ${employee.name}'s complaint.`;
+      }
+    }
+
+    else if (this.currentType === "Drunk") {
+      if (command === "ignore") {
+        reply = `You have ignored ${employee.name}'s message.`;
+      } else if (command === "warn") {
+        // Employe class needs a happiness method to impletment here
+        employee.happiness = max(0, employee.happiness - 1);
+        employee.productivity = min(10, employee.productivity + 1);
+        reply = `To: ${employee.name} - Please keep your messages professional.`;
+      }
+    }
+
+    else if (this.currentType === "Partnership") {
+      if (command === "accept") {
+        this.partnerships++;
+        reply = `To: ${this.currentCompany} - We accept your partnership offer.`;
+      } else if (command === "decline") {
+        reply = `To: ${this.currentCompany} - We have to decline your partnership offer.`;
+      }
+    }
+
+    // invalid command: keep the email open and tell the user the options
+ if (reply === null) {
+      return "Invalid command. Type " + this.getCommands(this.currentType).join(" or ");
+    }
+
+    this.currentType = "";
+    return reply;
+  }  
 }
