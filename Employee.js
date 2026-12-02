@@ -1,86 +1,82 @@
 'use strict'
-class Employee extends Person{
-  constructor(personOrName, ageOrJobTitle, nationality, jobTitle){
-    if (typeof personOrName === "object"){
+
+// An employee is a person with a job and work stats
+class Employee extends Person {
+  // Can be made from an existing Person: new Employee(person, jobTitle)
+  // or from scratch: new Employee(name, age, nationality, jobTitle)
+  constructor(personOrName, ageOrJobTitle, nationality, jobTitle) {
+    if (typeof personOrName === "object") {
+      // made from a Person (e.g. a hired Applicant)
       super(personOrName.name, personOrName.age, personOrName.nationality)
       this.jobTitle = ageOrJobTitle
     }
     else {
+      // made from scratch
       super(personOrName, ageOrJobTitle, nationality)
       this.jobTitle = jobTitle
     }
-    this.happiness = round(random(11))
-    this.productivity = round(random(11))
-    this.performance = round(random(11))
-    this.leaveEnd = 0
-    this.taskAssigned = false
+    this.happiness = floor(random(11))     // random 0 to 10
+    this.productivity = floor(random(11))  // random 0 to 10
+    this.performance = floor(random(11))   // random 0 to 10
+    this.leaveEnd = 0                      // time their leave ends
+    this.taskAssigned = false              // whether they have a task
   }
 
-  assignTask(){
-    if (millis() < this.leaveEnd){
+  // Gives the employee a task if they're not on leave or already busy
+  assignTask() {
+    if (millis() < this.leaveEnd) {
       print(`${this.name} is currently on leave`)
+      return
     }
-    if (this.taskAssigned === true){
+    if (this.taskAssigned === true) {
       print(`${this.name} already has a task assigned`)
+      return
     }
     this.taskAssigned = true
     print(`${this.name} has been assigned a task`)
   }
 
-  getEmails(){
-    let inbox = []
-    if (this.happiness < 3){
-      inbox.push({
-        from: this.name,
-        type: "Complaint",
-        message: "I'm unhappy with the way things are, they need to improve or I will leave the company"
-      })
-    }
-    if (this.performance > 9){
-      inbox.push({
-        from: this.name,
-        type: "Promotion Request",
-        message: "I believe I've been performing really well so I would like a promotion from my current position"
-      })
-    }
-    if (random() < 0.2 || this.productivity < 4){
-      inbox.push({
-        from: this.name,
-        type: "Leave Request",
-        message: "I would like to ask for leave"
-      })
-    }
-    return inbox
-  }
-  
+  // Happiness goes down by 2
   denyPromotion() {
-    this.happiness = max(0, this.happiness - 2);
-    print(`${this.name} was denied a promotion. Happiness dropped to ${this.happiness}.`);
+    this.happiness = max(0, this.happiness - 2)
+    print(`${this.name} was denied a promotion, happiness dropped to ${this.happiness}`)
   }
 
+  // Happiness goes down by 1.5
   ingnoreComplaint() {
     this.happiness = max(0, this.happiness - 1.5)
-    print(`${this.name}'s complaint was ignored, happiness dropped to ${this.happiness}'`)
+    print(`${this.name}'s complaint was ignored, happiness dropped to ${this.happiness}`)
   }
 
+  // Happiness goes down by 1
   denyLeave() {
     this.happiness = max(0, this.happiness - 1)
     print(`${this.name}'s leave request was denied, happiness dropped to ${this.happiness}`)
   }
 
+  // Happiness goes up by 2 (max 10)
   givePromotion() {
-    this.happiness = max(10, this.happiness + 2)
+    this.happiness = min(10, this.happiness + 2)
     print(`${this.name} was promoted, happiness rose to ${this.happiness}`)
   }
 
+  // Happiness goes up by 1.5 (max 10)
   addressComplaint() {
-    this.happiness = max(10, this.happiness + 1.5)
+    this.happiness = min(10, this.happiness + 1.5)
     print(`${this.name}'s complaint was addressed, happiness rose to ${this.happiness}`)
   }
 
+  // Happiness goes up by 1 and they go on leave for 60 seconds
   giveLeave() {
-    this.happiness = max(10, this.happiness + 1)
+    this.happiness = min(10, this.happiness + 1)
     this.leaveEnd = millis() + 60000
     print(`${this.name}'s leave was approved, happiness rose to ${this.happiness}`)
+  }
+
+  // Happiness goes down by 1, productivity goes up by 1
+  warn() {
+    this.happiness = max(0, this.happiness - 1)
+    this.productivity = min(10, this.productivity + 1)
+    print(`${this.name} was warned, happiness dropped to ${this.happiness}`)
   }
 }
