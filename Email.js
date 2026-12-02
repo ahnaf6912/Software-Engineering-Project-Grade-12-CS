@@ -1,63 +1,41 @@
 'use strict';
 
 class Email {
-  constructor(Name) {
+  constructor(employee) {
     this.emailTypes = ["Leave Request", "Drunk", "Partnership", "Complaint", "Promotion Request"];
-    this.companies = ["Nova Tech", "BlueLeaf Inc.", "Orbit Logistics", "Pixel Forge"];
-    this.issues = ["the broken coffee machine", "too much overtime", "a rude coworker", "the noisy office", "low pay"];
+    this.companiesList = ["NovaTech", "BlueLeaf", "OrbitLog", "PixForge"];
+    this.issuesList = ["the broken coffee machine", "too much overtime", "a rude coworker", "the noisy office", "low pay"];
 
-    this.currentType = "";        // type of the email that is open right now
-    this.currentEmployee = null;  // employee who sent it
-    this.currentCompany = "";     // company, for partnership emails
-
-    this.numEmailsDaily = 5;      // how many emails per day
-    this.emailsToday = 0;         // how many have been sent today
-    this.partnerships = 0;        // count of accepted partnership offers
-    this.name = random(employeeList);             // 
-    this.emailaddress = `${this.name}@gmail.com`;       //
-    this.currentType = random(this.emailTypes);         //
+    this.currentEmployee = employee;                      // the Employee who sent this email
+    this.name = employee.name;                            // their name
+    this.emailaddress = `${this.name}@HR.com`;            // their email address
+    this.currentType = random(this.emailTypes);           // random email type
+    this.currentCompany = random(this.companiesList);     // company, for partnership emails
+    this.issue = random(this.issuesList);                 // issue, for complaints
+    this.partnerships = 0;                                // count of accepted partnership offers
   }
 
-  // Call at the start of each day
-  newDay() {
-    this.emailsToday = 0;
-  }
-
-  // Picks a random employee and email type, returns the email as a string
+  // Returns the email as a string
   nextEmail() {
-    if (this.emailsToday >= this.numEmailsDaily) {
-      return "No more emails today.";
-    }
-
-    
-
-    // employees on leave don't send emails
-    if (millis() < employee.leaveEnd) {
-      return "No new emails right now.";
-    }
-
-    this.emailsToday++;
-    this.currentEmployee = this.name;
-
+    if (this.currentType === "") return "No new emails.";
     return this.createEmail(this.currentType, this.currentEmployee);
   }
 
   // Builds the email text
   createEmail(type, employee) {
     if (type === "Leave Request") {
-      return `Subject: Leave Request\nFrom: ${employee.name}\n\nHi Boss, I would like to request some time off.`;
+      return `Subject: Leave Request\nFrom: ${this.name}\n\nHi Boss, I would like to request some time off.`;
     }
     if (type === "Promotion Request") {
-      return `Subject: Promotion Request\nFrom: ${employee.name}\n\nHi Boss, I believe I've been performing really well as ${employee.jobTitle}, so \nI would like to ask for a promotion.`;
+      return `Subject: Promotion Request\nFrom: ${this.name}\n\nHi Boss, I believe I've been performing really well as ${employee.jobTitle}, so \nI would like to ask for a promotion.`;
     }
     if (type === "Complaint") {
-      return `Subject: Complaint\nFrom: ${employee.name}\n\nHi Boss, I would like to complain about ${random(this.issues)}.`;
+      return `Subject: Complaint\nFrom: ${this.name}\n\nHi Boss, I would like to complain about ${this.issue}.`;
     }
     if (type === "Drunk") {
-      return `Subject: u UPPPP?!?\nFrom: ${employee.name}\n\nIMMMA telL Yuo thAt yuer duh woRst BOSs i HaVE,\n U wOn't GEt ofF mY ASs FoR nOT dOINg worK, I hOpe U .....`;
+      return `Subject: u UPPPP?!?\nFrom: ${this.name}\n\nIMMMA telL Yuo thAt yuer duh woRst BOSs i HaVE,\n U wOn't GEt ofF mY ASs FoR nOT dOINg worK, I hOpe U .....`;
     }
     // Partnership (comes from a company, not an employee)
-    this.currentCompany = random(this.companies);
     return `Subject: Partnership\nFrom: ${this.currentCompany}\n\nHello, we would love to partner with your company.`;
   }
 
@@ -113,7 +91,7 @@ class Email {
       if (command === "ignore") {
         reply = `You have ignored ${employee.name}'s message.`;
       } else if (command === "warn") {
-        // Employe class needs a happiness method to impletment here
+        // Employee class needs a happiness method to implement here
         employee.happiness = max(0, employee.happiness - 1);
         employee.productivity = min(10, employee.productivity + 1);
         reply = `To: ${employee.name} - Please keep your messages professional.`;
@@ -130,11 +108,11 @@ class Email {
     }
 
     // invalid command: keep the email open and tell the user the options
- if (reply === null) {
+    if (reply === null) {
       return "Invalid command. Type " + this.getCommands(this.currentType).join(" or ");
     }
 
     this.currentType = "";
     return reply;
-  }  
+  }
 }
