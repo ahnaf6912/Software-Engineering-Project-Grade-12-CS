@@ -59,7 +59,7 @@ function draw() {
   if(screen == 1){
     sendButton.visible(false)
     textSize(45)
-    text('ManagHR™',160,150)
+    text('ManagHR™',150,150)
     textSize(18)
     text('Human Relations Made Easy!',150,180)
     fill(200,200,200)
