@@ -1,25 +1,25 @@
 'use strict'
-class Applicant extends Person{
-  constructor(n, a, nat,p, we, e, d,pay){
-    super(n, a, nat)
-    this.workExperience = we
-    this.record = random() < 0.1
-    this.education = e
-    this.degree = d
-    this.resume = this.createResume()
-    this.pay = pay
+
+// An applicant applying for a job
+class Applicant extends Person {
+  constructor(n, a, nat, we, e, d) {
+    super(n, a, nat)                  // name, age, nationality
+    this.workExperience = we          // years of experience
+    this.record = random() < 0.1      // 10% chance of a criminal record
+    this.education = e                // school
+    this.degree = d                   // degree
+    this.resume = this.createResume() // make the resume
   }
 
-  createResume(){
+  // Returns the resume as text
+  createResume() {
     return `
     \n    Name: ${this.name}\n
     Age: ${this.age}\n
     Nationality: ${this.nationality}\n
-    Criminal Record: ${this.record ? "Yes":"No"}\n
-    Work Experience" ${this.workExperience} years\n
+    Criminal Record: ${this.record ? "Yes" : "No"}\n
+    Work Experience: ${this.workExperience} years\n
     Graduated from: ${this.education}\n
-    Degree: ${this.degree}\n
-    Requested pay: ${this.pay}`
-    
+    Degree: ${this.degree}`
   }
 }
