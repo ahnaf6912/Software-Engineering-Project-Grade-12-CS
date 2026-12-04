@@ -14,8 +14,8 @@ let avgProductivity = 0
 let currentEmail;
 // Setup functions
 async function setup() {
-  //check1 = createCheckbox()
-
+  checkBox = createCheckbox('Close application',false)
+  checkBox.position(410,380)
   mailLogo = await loadImage('Email Logo.png')
   clicksfx = await loadSound("mouseClick.mp3")
   globeLogo = await loadImage('Globe.png')
@@ -26,6 +26,7 @@ async function setup() {
   employeeList.push(new Employee ("Jason", 23, "USA", "Veteran", 15))
   employeeList.push(new Employee("Lucia", 23, "USA", "Delivery Driver", 10))
   employeeList.push(new Employee("Mandy", 23, "USA", "Designer", 20))
+  employeeList.push(new Employee("Dunk", 21, "USA", "Pharmacist", 30))
   
   // All buttons and textboxes for the various tabs
   emailReplyBox = new textbox(140,270,'',200) // Email reply text box
@@ -40,9 +41,13 @@ async function setup() {
   }
   confirmFire = new button(195,225,'green','Confirm',confirmFunc,70,25) // confirm fire button
   changeMindButton = new button(285,225,'red','Cancel',cancelFunc,70,25) // change mind button
-   applicants.push(new Applicant("Vijay",22,"India",4,"Harvard","CS")) 
-  applicants.push(new Applicant("Owen", 56, "Canada", 2, "Brock University", "Gender Studies"))
-  applicants.push(new Applicant("Filip", 89, "Serbia", 0, "Wilfrid Laurier University", "Business"))
+
+  // applicants that show up in the resume viewer
+  applicants.push(new Applicant("Vijay",22,"India",4,"Harvard","CS", 40)) 
+  applicants.push(new Applicant("Owen", 56, "Canada", 2, "Brock University", "Gender Studies", 20))
+  applicants.push(new Applicant("Filip", 89, "Serbia", 0, "Wilfrid Laurier University", "Business", 30))
+
+  
   acceptResume = new button(225,300,'green','Hire',selectResume,80,40) // accept resume button
   denyResume = new button(325,300,'red','Ignore',ignoreResume,80,40) // deny resume button
   sendButton = new button(227,320,'white','Send',sendMessage,80,40) // send email button
@@ -59,10 +64,13 @@ async function setup() {
 
 function draw() {
   createCanvas(550,400)
-  background(230,230,230)
-  let yChange = emailSlider.slider.value()
+  
+  if (!checkBox.checked()){
+    background(230,230,230)
+    let yChange = emailSlider.slider.value()
   // Dashboard
   if(screen == 1){
+    checkBox.show()
     sendButton.visible(false)
     textSize(45)
     text('ManagHR™',150,150)
@@ -85,6 +93,7 @@ function draw() {
   }
   //email screen
   else if(screen == 2){
+    checkBox.hide()
     replyButton.visible(false)
     for(let x in emailList){
         textSize(20)
@@ -169,6 +178,7 @@ function draw() {
   }
   //View employee progress
   else if (screen == 3){
+    checkBox.hide()
     viewEmployeeButton.visible(false)
     fill(100,100,100)
     rect(0,0,550,40)
@@ -176,7 +186,7 @@ function draw() {
     textSize(35)
     text('Employee ViewHR™',40,30)
     textSize(15)
-    text(`Current Employees: ${employeeList.length}`,370,17)
+      text(`Current Employees: ${employeeList.length}`,370,17)
     textSize(12)
     avgProductivity = 0
     for(let x in employeeList){
@@ -192,7 +202,13 @@ function draw() {
       avgProductivity += employeeList[x].productivity
     }
     textSize(15)
-    text(`Average Productivity : ${round(int(avgProductivity) / employeeList.length)}`,370,35)
+    if(employeeList.length > 0){
+      text(`Average Productivity : ${round(int(avgProductivity) / employeeList.length)}`,370,35)
+    }
+    else{
+      text(`Average Productivity : 0`,370,35)
+    }
+    
     if(!doubleCheck){
     enterMail.visible(false)
     exitEmail.visible(true)
@@ -214,6 +230,7 @@ function draw() {
   }
   //Application viewer
   else if(screen == 4){
+    checkBox.hide()
     fill(200,200,200)
     rect(0,0,550,60)
     rect(0,60,80,340)
@@ -248,6 +265,17 @@ function draw() {
     exitEmail.visible(true)
     enterApplicationsButton.visible(false)
   }
+  }
+  else{
+    background(0,0,0)
+    enterMail.visible(false)
+    viewEmployeeButton.visible(false)
+    enterApplicationsButton.visible(false)
+    textSize(40)
+    fill('white')
+    text('Application closed',120,205)
+  }
+  
 }
 // enter email function
 function enterEmail(){
@@ -298,7 +326,7 @@ function sendMessage(){
 // select resume function
 function selectResume(){
   clicksfx.play()
-  employeeList.push(new Employee(applicants[0], "Associate"))
+  employeeList.push(new Employee(applicants[0]))
   applicants.splice(0,1)
     
 }
