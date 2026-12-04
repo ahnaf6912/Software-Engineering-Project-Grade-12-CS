@@ -19,12 +19,13 @@ async function setup() {
   mailLogo = await loadImage('Email Logo.png')
   clicksfx = await loadSound("mouseClick.mp3")
   globeLogo = await loadImage('Globe.png')
-  // List of set employees
-  for (let x = 0;x < 4;x++){
-    employeeList.push(new Employee("Parker", 32, "Canada", "Janitor",20))
-  employeeList.push(new Employee("Asim", 28, "Syria", "Accountant",20))
+  // pushing employees
+  employeeList.push(new Employee("Parker", 32, "Canada", "Janitor",10))
+  employeeList.push(new Employee("Asim", 28, "Syria", "Accountant",25))
   employeeList.push(new Employee("Alaa", 67, "Syria", "Taste Tester",20))
-  }
+  employeeList.push(new Employee ("Jason", 23, "USA", "Veteran", 15))
+  employeeList.push(new Employee("Lucia", 23, "USA", "Delivery Driver", 10))
+  employeeList.push(new Employee("Mandy", 23, "USA", "Designer", 20))
   
   // All buttons and textboxes for the various tabs
   emailReplyBox = new textbox(140,270,'',200) // Email reply text box
@@ -175,7 +176,7 @@ function draw() {
     textSize(35)
     text('Employee ViewHR™',40,30)
     textSize(15)
-    text(`Employee count: ${employeeList.length}`,370,17)
+    text(`Current Employees: ${employeeList.length}`,370,17)
     textSize(12)
     avgProductivity = 0
     for(let x in employeeList){
@@ -220,7 +221,7 @@ function draw() {
     textSize(15)
     text('Current \nResume:',8,80)
     text('Total \nResumes:',8,170)
-    text('Current \nEmployees:',8,260)
+    text('Employee\nCount:',8,260)
     textSize(40)
     text('Application ManagHR™',50,50)
     textSize(18)
