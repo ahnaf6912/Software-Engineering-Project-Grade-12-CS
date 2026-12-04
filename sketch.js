@@ -11,6 +11,7 @@ let doubleCheck = false // double chek for employee firing
 let selectedEmp = 0 // Employee selected for firing
 let emailError = '' // default email error text
 let avgProductivity = 0
+let currentEmail;
 // Setup functions
 async function setup() {
   //check1 = createCheckbox()
@@ -29,8 +30,12 @@ async function setup() {
   emailReplyBox = new textbox(140,270,'',200) // Email reply text box
   replyButton = new button(300,300,'blue','reply',replyFunc) // Reply button
   deleteButton = new button(0,320,'red','DELETE',deleteFunc,80,30) // email delete button
+
+  emailTypes = ["Leave Request","qhwuu", "Partnership", "Complaint", "Promotion"];
   for(let x = 0;x <= 5;x++){
-    emailList.push(new Email(employeeList[floor(random(0,employeeList.length))].name)) // pushing employees into email list and generating random emails
+    employeeIndex = floor(random(0,employeeList.length));
+    email = new Email(employeeList[employeeIndex], random(this.emailTypes))
+    emailList.push(email) // pushing employees into email list and generating random emails
   }
   confirmFire = new button(195,225,'green','Confirm',confirmFunc,70,25) // confirm fire button
   changeMindButton = new button(285,225,'red','Cancel',cancelFunc,70,25) // change mind button
@@ -86,14 +91,14 @@ function draw() {
         rect(80,yChange - (320 - 30*x),440,30)
         fill(0,0,0)
         text(emailList[x].currentType,380,yChange - (298 - 30*x))
-      if(emailList[x].currentType == 'Partnership'){
+        if(emailList[x].currentType == 'Partnership'){
           text(emailList[x].company,90,yChange - (298 - 30*x))
-        text(`${emailList[x].company}@HR.com`,190,yChange - (298 - 30*x))
+          text(`${emailList[x].company}@HR.com`,190,yChange - (298 - 30*x))
         }
-      else{
-        text(emailList[x].name,90,yChange - (298 - 30*x))
-        text(emailList[x].emailaddress,190,yChange - (298 - 30*x))
-      } 
+        else{
+          text(emailList[x].name,90,yChange - (298 - 30*x))
+          text(emailList[x].emailaddress,190,yChange - (298 - 30*x))
+        } 
       }
     fill(200,200,200)
     rect(520,0,23,400)
@@ -298,8 +303,15 @@ function selectResume(){
 }
 // reply to email function
 function replyFunc(){
-  print('Replied')
+   emailView = false
     clicksfx.play()
+  compose = false
+  if (currentEmail.currentType === 'Promotion'){
+    if (emailReplyBox.textbox.value() === "yes" || emailReplyBox.textbox.value() === "Yes"){
+      currentEmail.employee.handlePromotion(true)
+    }
+  }
+  emailList.splice(emailVal,1)
 }
 // ignore resume function
 function ignoreResume(){
@@ -310,7 +322,7 @@ function ignoreResume(){
 // delete email function
 function deleteFunc(){
   emailView = false
-    clicksfx.play()
+  clicksfx.play()
   compose = false
   emailList.splice(emailVal,1)
 }
@@ -333,7 +345,8 @@ function mousePressed(){
     if (mouseX > 80 && mouseX < 440 && mouseY > yChange - (320 - 30*x) && mouseY < ((yChange - (320 - 30*x)) + 30)){
       clicksfx.play()
       emailView = true
-      emailMESSAGE = emailList[x].nextEmail()
+      currentEmail = emailList[x]
+      emailMESSAGE = currentEmail.getEmailBody()
       emailVal = x
       
     }
