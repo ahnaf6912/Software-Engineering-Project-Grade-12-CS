@@ -175,7 +175,7 @@ function draw() {
     textSize(35)
     text('Employee ViewHR™',40,30)
     textSize(15)
-    text(`Current Employees: ${employeeList.length}`,370,17)
+    text(`Employee count: ${employeeList.length}`,370,17)
     textSize(12)
     avgProductivity = 0
     for(let x in employeeList){
