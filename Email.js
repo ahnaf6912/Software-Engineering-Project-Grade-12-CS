@@ -1,23 +1,23 @@
 'use strict';
 
 class Email {
-  constructor(Name) {
-        this.emailTypes = ["Leave Request","qhwuu", "Partnership", "Complaint", "Promotion"];
+  constructor(employee, currentType) {
+    //this.emailTypes = ["Leave Request","qhwuu", "Partnership", "Complaint", "Promotion"];
+    
     this.companiesList = ["NovaTech", "BlueLeaf", "OrbitLog", "PixForge"];
     this.issuesList = ["the broken coffee machine", "too much overtime", "a rude coworker", "the noisy office", "low pay",'a broken fingernail'];
-
+    this.employee = employee
     this.currentType = "";        // type of the email that is open right now
     this.currentEmployee = null;  // employee who sent it
     this.currentCompany = "";     // company, for partnership emails
-
     this.numEmailsDaily = 5;      // how many emails per day
     this.emailsToday = 0;         // how many have been sent today
     this.partnerships = 0;        // count of accepted partnership offers
-    this.name = Name          // 
-    this.emailaddress = `${this.name}@HR.com`;       //
-    this.currentType = random(this.emailTypes);         //
-    this.company = random(this.companiesList);
-    this.issue = random(this.issuesList);
+    this.name = employee.name          // 
+    this.emailaddress = `${this.name}@HR.com`;   // email address
+    this.currentType = currentType; //random(this.emailTypes);   // random type of email
+    this.company = random(this.companiesList); // random company name
+    this.issue = random(this.issuesList); // random issue
   }
 
   // Call at the start of each day
@@ -26,15 +26,13 @@ class Email {
   }
 
   // Picks a random employee and email type, returns the email as a string
-  nextEmail() {
-
-    
+  getEmailBody() {
 
     // employees on leave don't send emails
 
     this.currentEmployee = this.name;
 
-    return this.createEmail(this.currentType, this.currentEmployee);
+    return this.createEmail(this.currentType, this.employee);
   }
 
   // Builds the email text
@@ -42,8 +40,8 @@ class Email {
     if (type === "Leave Request") {
       return `Subject: Leave Request\nFrom: ${this.name}\n\nHi Boss, I would like to request some time off.`;
     }
-    if (type === "promotion") {
-      return `Subject: promotion\nFrom: ${this.name}\n\nHi Boss, I believe I've been performing really well as ${employee.jobTitle}, so \nI would like to ask for a promotion.`;
+    if (type === "Promotion") {
+      return `Subject: Promotion\nFrom: ${this.name}\n\nHi Boss, I believe I've been performing really well as ${employee.jobTitle}, so \nI would like to ask for a promotion.`;
     }
     if (type === "Complaint") {
       return `Subject: Complaint\nFrom: ${this.name}\n\nHi Boss, I would like to complain about ${this.issue}.`;
@@ -71,7 +69,6 @@ class Email {
     if (this.currentType === "") return "There is no email to reply to.";
 
     let command = userInput.trim().toLowerCase();
-    let employee = this.currentEmployee;
     let reply = null;
 
     if (this.currentType === "Leave Request") {
@@ -84,14 +81,23 @@ class Email {
       }
     }
 
-    else if (this.currentType === "promotion") {
-      if (command === "accept") {
-        employee.givePromotion();
-        reply = `To: ${employee.name} - We have decided that you will be promoted.`;
-      } else if (command === "decline") {
-        employee.denyPromotion();
-        reply = `To: ${employee.name} - We have decided that you will not be promoted.`;
+    else if (this.currentType === "Promotion") {
+      if (command === "yes" || command === "no") {
+        let approved = (command === "yes")
+        this.employee.handlePromotion(approved)
+        if (approved){
+         reply = `To ${this.name} - You have been promoted, your new pay is ${this.employee.pay}` 
+        }
+        else{
+          reply = `To ${this.name} - You have not been promoted`
+        }
       }
+      //   employee.givePromotion();
+      //   reply = `To: ${employee.name} - We have decided that you will be promoted.`;
+      // } else if (command === "decline") {
+      //   employee.denyPromotion();
+      //   reply = `To: ${employee.name} - We have decided that you will not be promoted.`;
+      // }
     }
 
     else if (this.currentType === "Complaint") {
