@@ -32,9 +32,9 @@ async function setup() {
 
 function generateEmployees(){
   // pushing employees
-  employeeList.push(new Employee("Parker", 32, "Canada", "Janitor",10))
-  employeeList.push(new Employee("Asim", 28, "Syria", "Accountant",25))
-  employeeList.push(new Employee("Alaa", 67, "Syria", "Taste Tester",20))
+  employeeList.push(new Employee("Parker C", 32, "Canada", "Janitor",10))
+  employeeList.push(new Employee("Asim Z", 28, "Syria", "Accountant",25))
+  employeeList.push(new Employee("Alaa A", 67, "Syria", "Taste Tester",20))
   employeeList.push(new Employee ("Jason", 23, "USA", "Veteran", 15))
   employeeList.push(new Employee("Lucia", 23, "USA", "Delivery Driver", 10))
   employeeList.push(new Employee("Mandy", 23, "USA", "Designer", 20))
@@ -68,11 +68,11 @@ function createGUIFeatures(){
 // generates random applicants
 function generateResumes(numApplicants){
   let letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
-  let applicantNames = ['Vijay', 'Filip', 'Owen', 'Brandon', 'Babur', 'Caden', 'Blake', 'Zach', 'Austin', 'Avivir','Tom','Bob','Stephanie','Barbara','Fern','Leanne','Gerbet','Emily']
-  let applicantNationalities = ['USA', 'Canada', 'UAE', 'India', 'Pakistan', 'Korea', 'Japan', 'UK', 'Germany', 'France','Brazil','Peru','Austria']
-  let applicantJobs = ['Software Engineer', 'Accountant', 'Receptionist', 'Salesman', 'Cleaner', 'Dishwasher','Computer Repair','Decorator']
-  let applicantEducations = ['University of Waterloo', 'University of Toronto', 'McMaster', 'Guelph', 'Harvard', 'Cornell', 'Connestoga College','MIT']
-  let applicantDegrees = ['CS', 'CFM', 'Math', 'Health Science', 'Gender Studies', 'History', 'Literature', 'Nuclear Engineering','Business Technology','Mathematics']
+  let applicantNames = ['Vijay', 'Filip', 'Owen', 'Brandon', 'Babur', 'Caden', 'Blake', 'Zach', 'Austin', 'Avivir','Tom','Bob','Steph','Barbara','Fern','Leanne','Gerbet','Emily','Kate','Sheila']
+  let applicantNationalities = ['USA', 'Canada', 'UAE', 'India', 'Pakistan', 'Korea', 'Japan', 'UK', 'Germany', 'France','Brazil','Peru','Austria','Barbados']
+  let applicantJobs = ['Software Engineer', 'Accountant', 'Receptionist', 'Salesman', 'Cleaner', 'Dishwasher','Computer Repair','Decorator','Handyman','Supervisor']
+  let applicantEducations = ['University of Waterloo', 'University of Toronto', 'McMaster', 'Guelph', 'Harvard', 'Cornell', 'Connestoga College','MIT','ETH Zurich','Oxford']
+  let applicantDegrees = ['CS', 'CFM', 'Math', 'Health Science', 'Gender Studies', 'History', 'Literature', 'Nuclear Engineering','Business Technology','Mathematics','Communications']
   for (i = 0; i < numApplicants; i++){
     newApplicant = new Applicant(`${random(applicantNames)} ${random(letters)}`, round(random(18,65)), random(applicantNationalities), round(random(0, 13)), random(applicantEducations), random(applicantDegrees), round(random(15, 100)))
     applicantList.push(newApplicant)
@@ -335,14 +335,14 @@ function drawApplicationViewerScreen(){
     if (applicantList.length > 0){
       acceptResume.visible(true)
       denyResume.visible(true)
-      text(applicantList[0].name,15,125)
+      text(applicantList[0].name,3,125)
       text('Current Application:',230,80)
       textSize(10)
       textInfo = applicantList[0].createResume()
       text(textInfo,220,80)
     }
     else{
-      text('N/A',15,125)
+      text('N/A',3,125)
       textSize(20)
       text('No current applications.',200,200)
       acceptResume.visible(false)
