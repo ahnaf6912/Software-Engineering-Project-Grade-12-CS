@@ -25,11 +25,7 @@ class Email {
 
   // Picks a random employee and email type, returns the email as a string
   getEmailBody() {
-
-    // employees on leave don't send emails
-
     this.currentEmployee = this.name;
-
     return this.createEmail(this.currentType, this.employee);
   }
 
@@ -51,83 +47,4 @@ class Email {
     
     return `Subject: Partnership\nFrom: ${this.company}\n\nHello, we would love to partner with your company.`;
   }
-
-  // valid commands for each email type
-  getCommands(type) {
-    if (type === "Leave Request") return ["yes", "no"];
-    if (type === "promotion") return ["accept", "decline"];
-    if (type === "Complaint") return ["fix", "ignore"];
-    if (type === "qhwuu") return ["ignore", "warn"];
-    if (type === "Partnership") return ["accept", "decline"];
-    return [];
-  }
-
-  // Pass in whatever the user typed. Returns the reply text.
-  reply(userInput) {
-    if (this.currentType === "") return "There is no email to reply to.";
-
-    let command = userInput.trim().toLowerCase();
-    let reply = null;
-
-    if (this.currentType === "Leave Request") {
-      if (command === "yes") {
-        employee.giveLeave();
-        reply = `To: ${employee.name} - Your leave has been approved.`;
-      } else if (command === "no") {
-        employee.denyLeave();
-        reply = `To: ${employee.name} - Your leave has not been approved.`;
-      }
-    }
-
-    else if (this.currentType === "Promotion") {
-      if (command === "yes" || command === "no") {
-        let approved = (command === "yes")
-        this.employee.handlePromotion(approved)
-        if (approved){
-         reply = `To ${this.name} - You have been promoted, your new pay is ${this.employee.pay}` 
-        }
-        else{
-          reply = `To ${this.name} - You have not been promoted`
-        }
-      }
-    }
-
-    else if (this.currentType === "Complaint") {
-      if (command === "fix") {
-        employee.addressComplaint();
-        reply = `To: ${employee.name} - We will fix this problem ASAP.`;
-      } else if (command === "ignore") {
-        employee.ingnoreComplaint();
-        reply = `You have ignored ${employee.name}'s complaint.`;
-      }
-    }
-
-    else if (this.currentType === "qhwuu") {
-      if (command === "ignore") {
-        reply = `You have ignored ${employee.name}'s message.`;
-      } else if (command === "warn") {
-        // Employe class needs a happiness method to impletment here
-        employee.happiness = max(0, employee.happiness - 1);
-        employee.productivity = min(10, employee.productivity + 1);
-        reply = `To: ${employee.name} - Please keep your messages professional.`;
-      }
-    }
-
-    else if (this.currentType === "Partnership") {
-      if (command === "accept") {
-        this.partnerships++;
-        reply = `To: ${this.currentCompany} - We accept your partnership offer.`;
-      } else if (command === "decline") {
-        reply = `To: ${this.currentCompany} - We have to decline your partnership offer.`;
-      }
-    }
-
-    // invalid command: keep the email open and tell the user the options
- if (reply === null) {
-      return "Invalid command. Type " + this.getCommands(this.currentType).join(" or ");
-    }
-
-    this.currentType = "";
-    return reply;
-  }  
 }
