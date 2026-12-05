@@ -2,7 +2,7 @@
 
 class Email {
   constructor(employee, currentType) {
-    this.companiesList = ["NovaTech", "BlueLeaf", "OrbitLog", "PixForge"];
+    this.companiesList = ["NovaTech", "BlueLeaf", "OrbitLog", "PixForge",'Scinote','Halcyon','Zentri','GridBlox'];
     this.issuesList = ["the broken coffee machine", "too much overtime", "a rude coworker", "the noisy office", "low pay",'a broken fingernail'];
     this.employee = employee
     this.currentType = "";        // type of the email that is open right now
@@ -35,13 +35,13 @@ class Email {
       return `Subject: Leave Request\nFrom: ${this.name}\n\nHi Boss, I would like to request some time off.`;
     }
     if (type === "Promotion") {
-      return `Subject: Promotion\nFrom: ${this.name}\n\nHi Boss, I believe I've been performing really well as ${employee.jobTitle}, so \nI would like to ask for a promotion.`;
+      return `Subject: Promotion\nFrom: ${this.name}\n\nHi Boss, I believe I've been performing really well as \n${employee.jobTitle}, so I would like to ask for a promotion.`;
     }
     if (type === "Complaint") {
-      return `Subject: Complaint\nFrom: ${this.name}\n\nHi Boss, I would like to complain about ${this.issue}.`;
+      return `Subject: Complaint\nFrom: ${this.name}\n\nHi Boss, I would like to complain about \n${this.issue}.`;
     }
     if (type === "qhwuu") {
-      return `Subject: u UPPPP?!?\nFrom: ${this.name}\n\nIMMMA telL Yuo thAt yuer duh woRst BOSs i HaVE,\n U wOn't GEt ofF mY ASs FoR nOT dOINg worK, I hOpe U .....`;
+      return `Subject: qhwuu\nFrom: ${this.name}\n\nIMMMA telL Yuo thAt yuer duh woRst BOSs i HaVE,\n U wOn't GEt ofF mY ASs FoR nOT dOINg worK, \nI hOpe U .....`;
     }
     // Partnership (comes from a company, not an employee)
     
