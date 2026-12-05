@@ -44,7 +44,7 @@ function generateEmployees(){
 function createGUIFeatures(){
   
   checkBox = createCheckbox('Close application',false)
-  checkBox.position(410,380)
+  checkBox.position(400,377)
   // All buttons and textboxes for the various tabs
   emailReplyBox = new textbox(140,270,'',200) // Email reply text box
   replyButton = new button(0,260,'blue','Reply',replyFunc,80,40) // Reply button
