@@ -1,11 +1,10 @@
 'use strict'
 class Person {
   // A basic person with a name, age and nationality
-  constructor(n, a, nat,p){
+  constructor(n, a, nat){
     this.name = n
     this.age = a
     this.nationality = nat
-    this.pay = p
   }
   // Prints a short introduction
   introduceMyself(){
