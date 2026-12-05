@@ -6,19 +6,31 @@ let exitEmail
 let emailView = false // bool to view email
 let emailList = [] // list of emails
 let employeeList = [] // list of employees
-let applicants = [] //list of applicants
-let doubleCheck = false // double chek for employee firing
-let selectedEmp = 0 // Employee selected for firing
+let applicantList = [] //list of applicantList
+let doubleCheck = false // double check for employee fire or demotion flag
+let doubleCheckAction = '' // double check for employee fire or demotion action
+let selectedEmployeeIndex = 0 // index of Employee selected for firing
+let selectedEmployee; // selected employee for demotion
 let emailError = '' // default email error text
 let avgProductivity = 0
-let currentEmail;
+let currentEmail; // selected email
+let lastTimeEmailSchedule = 0 // schedule settings to add a random email every 60 seconds
+let intervalEmailSchedule = 60000 // schedule settings to add a random email every 60 seconds
+
 // Setup functions
 async function setup() {
-  checkBox = createCheckbox('Close application',false)
-  checkBox.position(410,380)
+  // load images
   mailLogo = await loadImage('Email Logo.png')
   clicksfx = await loadSound("mouseClick.mp3")
   globeLogo = await loadImage('Globe.png')
+  
+  generateEmployees()
+  generateEmails(5)
+  generateResumes()
+  createGUIFeatures()
+}
+
+function generateEmployees(){
   // pushing employees
   employeeList.push(new Employee("Parker", 32, "Canada", "Janitor",10))
   employeeList.push(new Employee("Asim", 28, "Syria", "Accountant",25))
@@ -27,27 +39,18 @@ async function setup() {
   employeeList.push(new Employee("Lucia", 23, "USA", "Delivery Driver", 10))
   employeeList.push(new Employee("Mandy", 23, "USA", "Designer", 20))
   employeeList.push(new Employee("Dunk", 21, "USA", "Pharmacist", 30))
+}
+
+function createGUIFeatures(){
   
+  checkBox = createCheckbox('Close application',false)
+  checkBox.position(410,380)
   // All buttons and textboxes for the various tabs
   emailReplyBox = new textbox(140,270,'',200) // Email reply text box
   replyButton = new button(300,300,'blue','reply',replyFunc) // Reply button
   deleteButton = new button(0,320,'red','DELETE',deleteFunc,80,30) // email delete button
-
-  emailTypes = ["Leave Request","qhwuu", "Partnership", "Complaint", "Promotion"];
-  for(let x = 0;x <= 5;x++){
-    employeeIndex = floor(random(0,employeeList.length));
-    email = new Email(employeeList[employeeIndex], random(this.emailTypes))
-    emailList.push(email) // pushing employees into email list and generating random emails
-  }
   confirmFire = new button(195,225,'green','Confirm',confirmFunc,70,25) // confirm fire button
   changeMindButton = new button(285,225,'red','Cancel',cancelFunc,70,25) // change mind button
-
-  // applicants that show up in the resume viewer
-  applicants.push(new Applicant("Vijay",22,"India",4,"Harvard","CS", 40)) 
-  applicants.push(new Applicant("Owen", 56, "Canada", 2, "Brock University", "Gender Studies", 20))
-  applicants.push(new Applicant("Filip", 89, "Serbia", 0, "Wilfrid Laurier University", "Business", 30))
-
-  
   acceptResume = new button(225,300,'green','Hire',selectResume,80,40) // accept resume button
   denyResume = new button(325,300,'red','Ignore',ignoreResume,80,40) // deny resume button
   sendButton = new button(227,320,'white','Send',sendMessage,80,40) // send email button
@@ -62,14 +65,70 @@ async function setup() {
   enterApplicationsButton = new button(100,0,'#89CFF0','Resumes',enterApplications,100,60) // enter resume tab button
 }
 
+// generates random applicants
+function generateResumes(){
+  let applicantNames = ['Vijay', 'Filip', 'Owen', 'Brandon', 'Babur', 'Caden', 'Blake', 'Zach', 'Austin', 'Avivir']
+  let applicantNationalities = ['USA', 'Canada', 'UAE', 'India', 'Pakistan', 'Korea', 'Japan', 'UK', 'Germany', 'France']
+  let applicantJobs = ['Software Engineer', 'Accountant', 'Receptionist', 'Salesman', 'Cleaner', 'Dishwasher']
+  let applicantEducations = ['University of Waterloo', 'University of Toronto', 'McMaster', 'Guelph', 'Harvard', 'Cornell', 'Connestoga College']
+  let applicantDegrees = ['CS', 'CFM', 'Math', 'Health Science', 'Gender Studies', 'History', 'Literature', 'Nuclear Engineering']
+  for (i = 0; i < 10; i++){
+    newApplicant = new Applicant(applicantNames[i], round(random(18,56)), random(applicantNationalities), round(random(0, 13)), random(applicantEducations), random(applicantDegrees), round(random(15, 100)))
+    applicantList.push(newApplicant)
+  }
+}
+
+function generateEmails(numberOfEmails){
+  emailTypes = ["Leave Request","qhwuu", "Partnership", "Complaint", "Promotion"];
+  for(let x = 0;x < numberOfEmails;x++){
+    employeeIndex = floor(random(0,employeeList.length));
+    email = new Email(employeeList[employeeIndex], random(this.emailTypes))
+    emailList.push(email) // pushing employees into email list and generating random emails
+  }
+}
+
+function scheduleEmails(){
+  if (millis() - lastTimeEmailSchedule >= intervalEmailSchedule) {
+    generateEmails(1)
+    lastTimeEmailSchedule = millis() // reset the timer
+  }
+}
+
 function draw() {
   createCanvas(550,400)
-  
+  scheduleEmails()
   if (!checkBox.checked()){
     background(230,230,230)
     let yChange = emailSlider.slider.value()
-  // Dashboard
-  if(screen == 1){
+    // Dashboard
+    if(screen == 1){
+      drawDashboard()
+    }
+    //email screen
+    else if(screen == 2){
+      drawEmailScreen()
+    }
+    //View employee progress
+    else if (screen == 3){
+      drawViewEmployeeScreen()
+    }
+    //Application viewer
+    else if(screen == 4){
+      drawApplicationViewerScreen()
+    }
+  }
+  else{
+    background(0,0,0)
+    enterMail.visible(false)
+    viewEmployeeButton.visible(false)
+    enterApplicationsButton.visible(false)
+    textSize(40)
+    fill('white')
+    text('Application closed',120,205)
+  }
+}
+
+function drawDashboard(){
     checkBox.show()
     sendButton.visible(false)
     textSize(45)
@@ -90,10 +149,10 @@ function draw() {
     composeEmailButton.visible(false)
     emailBox.visible(false)
     exitCompose.visible(false)
-  }
-  //email screen
-  else if(screen == 2){
-    checkBox.hide()
+}
+
+function drawEmailScreen(){
+  checkBox.hide()
     replyButton.visible(false)
     for(let x in emailList){
         textSize(20)
@@ -174,11 +233,10 @@ function draw() {
     enterMail.visible(false)
     viewEmployeeButton.visible(false)
     enterApplicationsButton.visible(false)
-    
-  }
-  //View employee progress
-  else if (screen == 3){
-    checkBox.hide()
+}
+
+function drawViewEmployeeScreen(){
+  checkBox.hide()
     viewEmployeeButton.visible(false)
     fill(100,100,100)
     rect(0,0,550,40)
@@ -191,15 +249,41 @@ function draw() {
     avgProductivity = 0
     for(let x in employeeList){
       fill(200,200,200)
-      rect(0 + 137*(x % 4),40 + (60*(floor(x/4))),137,60)
-      fill('red')
-      rect(102 + 137*(x % 4),80 + (60*(floor(x/4))),35,20)
-      fill(0,0,0)
-      text('FIRE',107 + 137*(x%4),95 + (60*(floor(x/4))))
-      text(`Name: ${employeeList[x].name}`,2 + 137*(x%4),55 + (60*(floor(x/4))))
-      text(`Productivity: ${employeeList[x].productivity}`,2 + 137*(x%4),70 + (60*(floor(x/4))))
-      text(`Pay: ${employeeList[x].pay}`,2 + 137*(x%4),85 + (60*(floor(x/4))))
-      avgProductivity += employeeList[x].productivity
+      if (employeeList[x].leaveStartedOn != null){
+        let currentTime = new Date();
+        let elapsedMs = currentTime - employeeList[x].leaveStartedOn; // Difference in milliseconds
+        
+        if (elapsedMs >= 10000) {
+          console.log('works')
+          employeeList[x].endLeave();
+        }
+      }
+      if (employeeList[x].leaveStartedOn != null){
+        rect(0 + 137*(x % 4),40 + (60*(floor(x/4))),137,60) // 137
+        fill('red')
+        rect(102 + 137*(x % 4),80 + (60*(floor(x/4))),35,20)
+        fill(0,0,0)
+        text('FIRE',107 + 137*(x%4),95 + (60*(floor(x/4))))
+        text(`Name: ${employeeList[x].name}`,2 + 137*(x%4),55 + (60*(floor(x/4))))
+        text(`On Leave`,2 + 137*(x%4),70 + (60*(floor(x/4))))
+      }
+      else{
+        rect(0 + 137*(x % 4),40 + (60*(floor(x/4))),137,60) // 137
+        fill('red')
+        rect(102 + 137*(x % 4),80 + (60*(floor(x/4))),35,20)
+        if (employeeList[x].pay > 0){
+          fill('red')
+          rect(102 + 137*(x % 4),80 + (60*(floor(x/4))) - 20,35,20)
+          fill(0,0,0)
+          text('DEM',107 + 137*(x%4),95 + (60*(floor(x/4))) - 20)
+        }
+        fill(0,0,0)
+        text('FIRE',107 + 137*(x%4),95 + (60*(floor(x/4))))
+        text(`Name: ${employeeList[x].name}`,2 + 137*(x%4),55 + (60*(floor(x/4))))
+        text(`Productivity: ${employeeList[x].productivity}`,2 + 137*(x%4),70 + (60*(floor(x/4))))
+        text(`Pay: ${employeeList[x].pay}`,2 + 137*(x%4),85 + (60*(floor(x/4))))
+        avgProductivity += employeeList[x].productivity
+      }
     }
     textSize(15)
     if(employeeList.length > 0){
@@ -226,11 +310,10 @@ function draw() {
       textSize(20)
       text('Are you sure?',212,150)
     }
-    
-  }
-  //Application viewer
-  else if(screen == 4){
-    checkBox.hide()
+}
+
+function drawApplicationViewerScreen(){
+      checkBox.hide()
     fill(200,200,200)
     rect(0,0,550,60)
     rect(0,60,80,340)
@@ -242,15 +325,15 @@ function draw() {
     textSize(40)
     text('Application ManagHR™',50,50)
     textSize(18)
-    text(applicants.length,24,225)
+    text(applicantList.length,24,225)
     text(employeeList.length,24,305)
-    if (applicants.length > 0){
+    if (applicantList.length > 0){
       acceptResume.visible(true)
       denyResume.visible(true)
-      text(applicants[0].name,15,125)
+      text(applicantList[0].name,15,125)
       text('Current Application:',230,80)
       textSize(10)
-      textInfo = applicants[0].createResume()
+      textInfo = applicantList[0].createResume()
       text(textInfo,220,80)
     }
     else{
@@ -264,18 +347,6 @@ function draw() {
     enterMail.visible(false)
     exitEmail.visible(true)
     enterApplicationsButton.visible(false)
-  }
-  }
-  else{
-    background(0,0,0)
-    enterMail.visible(false)
-    viewEmployeeButton.visible(false)
-    enterApplicationsButton.visible(false)
-    textSize(40)
-    fill('white')
-    text('Application closed',120,205)
-  }
-  
 }
 // enter email function
 function enterEmail(){
@@ -326,8 +397,9 @@ function sendMessage(){
 // select resume function
 function selectResume(){
   clicksfx.play()
-  employeeList.push(new Employee(applicants[0]))
-  applicants.splice(0,1)
+  currentApplicant = applicantList[0]
+  employeeList.push(new Employee(currentApplicant.name, currentApplicant.age, currentApplicant.nationality, currentApplicant.jobTitle, currentApplicant.pay))
+  applicantList.splice(0,1)
     
 }
 // reply to email function
@@ -337,7 +409,12 @@ function replyFunc(){
   compose = false
   if (currentEmail.currentType === 'Promotion'){
     if (emailReplyBox.textbox.value() === "yes" || emailReplyBox.textbox.value() === "Yes"){
-      currentEmail.employee.handlePromotion(true)
+      currentEmail.employee.handlePromotion()
+    }
+  }
+  else if (currentEmail.currentType === 'Leave Request'){
+    if (emailReplyBox.textbox.value() === "yes" || emailReplyBox.textbox.value() === "Yes"){
+      currentEmail.employee.acceptLeaveRequest()
     }
   }
   emailList.splice(emailVal,1)
@@ -345,7 +422,7 @@ function replyFunc(){
 // ignore resume function
 function ignoreResume(){
   clicksfx.play()
-  applicants.splice(0,1)
+  applicantList.splice(0,1)
     
 }
 // delete email function
@@ -359,7 +436,13 @@ function deleteFunc(){
 function confirmFunc(){
   clicksfx.play()
   doubleCheck = false
-  employeeList.splice(selectedEmp,1)
+  if (doubleCheckAction === 'fire'){
+    employeeList.splice(selectedEmployeeIndex,1)
+  }
+  else if (doubleCheckAction === 'demote'){
+    selectedEmployee.handleDemotion()
+  }
+  
 }
 // cancel deleting employee function
 function cancelFunc(){
@@ -382,12 +465,18 @@ function mousePressed(){
   }
   }
   else if (screen == 3 && !doubleCheck){
-    //print('yes.')
     for (let x in employeeList){
       if (mouseY > 80 + (60*(floor(x/4))) && mouseY < 100 + (60*(floor(x/4))) && mouseX > 102 + ((x%4)*137) && mouseX < 137 + (x%4)*137){
         clicksfx.play()
         doubleCheck = true
-        selectedEmp = x
+        selectedEmployeeIndex = x
+        doubleCheckAction = 'fire'
+      }
+      else if (mouseY > 80 + (60*(floor(x/4))) - 20 && mouseY < 100 + (60*(floor(x/4))) && mouseX > 102 + ((x%4)*137) && mouseX < 137 + (x%4)*137){
+        clicksfx.play()
+        doubleCheck = true
+        selectedEmployee = employeeList[x]
+        doubleCheckAction = 'demote'
       }
     }
   }
