@@ -99,7 +99,6 @@ function draw() {
   scheduleEmails()
   if (!checkBox.checked()){
     background(230,230,230)
-    let yChange = emailSlider.slider.value()
     // Dashboard
     if(screen == 1){
       drawDashboard()
@@ -152,6 +151,7 @@ function drawDashboard(){
 }
 
 function drawEmailScreen(){
+  let yChange = emailSlider.slider.value()
   checkBox.hide()
     replyButton.visible(false)
     for(let x in emailList){
