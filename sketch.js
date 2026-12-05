@@ -68,7 +68,7 @@ function createGUIFeatures(){
 // generates random applicants
 function generateResumes(numApplicants){
   let letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
-  let applicantNames = ['Vijay', 'Filip', 'Owen', 'Brandy', 'Babur', 'Caden', 'Blake', 'Zach', 'Austin', 'Avivir','Tom','Bob','Steph','Barb,'Fern','Leann','Gerbet','Emily','Kate','Sheila','Jeff','Jane','Lucy','Mia','Zoe','Steve']
+  let applicantNames = ['Vijay', 'Filip', 'Owen', 'Brandy', 'Babur', 'Caden', 'Blake', 'Zach', 'Austin', 'Avivir','Tom','Bob','Steph','Barb','Fern','Leann','Gerbet','Emily','Kate','Sheila','Jeff','Jane','Lucy','Mia','Zoe','Steve']
   let applicantNationalities = ['USA', 'Canada', 'UAE', 'India', 'Pakistan', 'Korea', 'Japan', 'UK', 'Germany', 'France','Brazil','Peru','Austria','Barbados']
   let applicantJobs = ['Software Engineer', 'Accountant', 'Receptionist', 'Salesman', 'Cleaner', 'Dishwasher','Computer Repair','Decorator','Handyman','Supervisor']
   let applicantEducations = ['University of Waterloo', 'University of Toronto', 'McMaster', 'Guelph', 'Harvard', 'Cornell', 'Connestoga College','MIT','ETH Zurich','Oxford']
