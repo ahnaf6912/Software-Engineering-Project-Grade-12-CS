@@ -2,8 +2,6 @@
 
 class Email {
   constructor(employee, currentType) {
-    //this.emailTypes = ["Leave Request","qhwuu", "Partnership", "Complaint", "Promotion"];
-    
     this.companiesList = ["NovaTech", "BlueLeaf", "OrbitLog", "PixForge"];
     this.issuesList = ["the broken coffee machine", "too much overtime", "a rude coworker", "the noisy office", "low pay",'a broken fingernail'];
     this.employee = employee
@@ -92,12 +90,6 @@ class Email {
           reply = `To ${this.name} - You have not been promoted`
         }
       }
-      //   employee.givePromotion();
-      //   reply = `To: ${employee.name} - We have decided that you will be promoted.`;
-      // } else if (command === "decline") {
-      //   employee.denyPromotion();
-      //   reply = `To: ${employee.name} - We have decided that you will not be promoted.`;
-      // }
     }
 
     else if (this.currentType === "Complaint") {
