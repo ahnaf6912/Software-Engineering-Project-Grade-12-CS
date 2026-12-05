@@ -26,12 +26,14 @@ class Employee extends Person {
 
   // handle promotion
   handlePromotion(){
-    this.pay = this.pay + 2
+    this.pay = this.pay + 4
+    this.productivity += 1
   }
 
   handleDemotion(){
     if (this.pay >= 5){
       this.pay = this.pay - 5
+      this.productivity -= 1
     }
     else {
       this.pay = 0
