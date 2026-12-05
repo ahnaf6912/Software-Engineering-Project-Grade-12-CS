@@ -4,23 +4,48 @@
 class Employee extends Person {
   // Can be made from an existing Person: new Employee(person, jobTitle)
   // or from scratch: new Employee(name, age, nationality, jobTitle)
-  constructor(personOrName, ageOrJobTitle, nationality, jobTitle,pay) {
-    if (typeof personOrName === "object") {
-      // made from a Person (e.g. a hired Applicant)
-      super(personOrName.name, personOrName.age, personOrName.nationality)
-      this.jobTitle = ageOrJobTitle
+  constructor(name, age, nationality, jobTitle, pay) {
+    // if (typeof personOrName === "object") {
+    //   // made from a Person (e.g. a hired Applicant)
+    
+    //   super(personOrName.name, personOrName.age, personOrName.nationality)
+    //   this.jobTitle = ageOrJobTitle
+    // }
+    // else {
+    //   // made from scratch
+    //   super(personOrName, ageOrJobTitle, nationality)
+    //   this.jobTitle = jobTitle
+    //   this.pay = pay
+    // }
+    super(name, age, nationality)
+    this.jobTitle = jobTitle
+    this.pay = pay
+    this.productivity = floor(random(11))  // random 0 to 10
+    this.leaveStartedOn = null // the time the employee went for leave
+  }
+
+  // handle promotion
+  handlePromotion(){
+    this.pay = this.pay + 2
+  }
+
+  handleDemotion(){
+    if (this.pay >= 5){
+      this.pay = this.pay - 5
     }
     else {
-      // made from scratch
-      super(personOrName, ageOrJobTitle, nationality)
-      this.jobTitle = jobTitle
+      this.pay = 0
     }
-    this.happiness = floor(random(11))     // random 0 to 10
-    this.productivity = floor(random(11))  // random 0 to 10
-    this.performance = floor(random(11))   // random 0 to 10
-    this.leaveEnd = 0                      // time their leave ends
-    this.taskAssigned = false              // whether they have a task
-    this.pay = pay
+    
+  }
+
+  // handle leave
+  acceptLeaveRequest(){
+    this.leaveStartedOn =  new Date();
+  }
+
+  endLeave(){
+    this.leaveStartedOn = null
   }
 
   // Gives the employee a task if they're not on leave or already busy
