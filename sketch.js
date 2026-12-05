@@ -47,7 +47,7 @@ function createGUIFeatures(){
   checkBox.position(410,380)
   // All buttons and textboxes for the various tabs
   emailReplyBox = new textbox(140,270,'',200) // Email reply text box
-  replyButton = new button(300,300,'blue','reply',replyFunc) // Reply button
+  replyButton = new button(0,300,'blue','Reply',replyFunc,80,40) // Reply button
   deleteButton = new button(0,320,'red','DELETE',deleteFunc,80,30) // email delete button
   confirmFire = new button(195,225,'green','Confirm',confirmFunc,70,25) // confirm fire button
   changeMindButton = new button(285,225,'red','Cancel',cancelFunc,70,25) // change mind button
@@ -445,7 +445,6 @@ function confirmFunc(){
   else if (doubleCheckAction === 'demote'){
     selectedEmployee.handleDemotion()
   }
-  
 }
 // cancel deleting employee function
 function cancelFunc(){
