@@ -23,7 +23,7 @@ async function setup() {
   mailLogo = await loadImage('Email Logo.png')
   clicksfx = await loadSound("mouseClick.mp3")
   globeLogo = await loadImage('Globe.png')
-  
+  notificationFx = await loadSound('Notification.mp3')
   generateEmployees()
   generateEmails(5)
   generateResumes()
@@ -90,6 +90,7 @@ function generateEmails(numberOfEmails){
 function scheduleEmails(){
   if (millis() - lastTimeEmailSchedule >= intervalEmailSchedule) {
     generateEmails(1)
+    notificationFx.play();
     lastTimeEmailSchedule = millis() // reset the timer
   }
 }
