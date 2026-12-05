@@ -68,13 +68,13 @@ function createGUIFeatures(){
 // generates random applicants
 function generateResumes(numApplicants){
   let letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
-  let applicantNames = ['Vijay', 'Filip', 'Owen', 'Brandon', 'Babur', 'Caden', 'Blake', 'Zach', 'Austin', 'Avivir','Tom','Bob','Steph','Barbara','Fern','Leanne','Gerbet','Emily','Kate','Sheila']
+  let applicantNames = ['Vijay', 'Filip', 'Owen', 'Brandy', 'Babur', 'Caden', 'Blake', 'Zach', 'Austin', 'Avivir','Tom','Bob','Steph','Barb,'Fern','Leann','Gerbet','Emily','Kate','Sheila','Jeff','Jane','Lucy','Mia','Zoe','Steve']
   let applicantNationalities = ['USA', 'Canada', 'UAE', 'India', 'Pakistan', 'Korea', 'Japan', 'UK', 'Germany', 'France','Brazil','Peru','Austria','Barbados']
   let applicantJobs = ['Software Engineer', 'Accountant', 'Receptionist', 'Salesman', 'Cleaner', 'Dishwasher','Computer Repair','Decorator','Handyman','Supervisor']
   let applicantEducations = ['University of Waterloo', 'University of Toronto', 'McMaster', 'Guelph', 'Harvard', 'Cornell', 'Connestoga College','MIT','ETH Zurich','Oxford']
   let applicantDegrees = ['CS', 'CFM', 'Math', 'Health Science', 'Gender Studies', 'History', 'Literature', 'Nuclear Engineering','Business Technology','Mathematics','Communications']
   for (i = 0; i < numApplicants; i++){
-    newApplicant = new Applicant(`${random(applicantNames)} ${random(letters)}`, round(random(18,65)), random(applicantNationalities), round(random(0, 13)), random(applicantEducations), random(applicantDegrees), round(random(15, 100)))
+    newApplicant = new Applicant(`${random(applicantNames)} ${random(letters)}`, round(random(18,65)), random(applicantNationalities), round(random(0, 13)), random(applicantEducations), random(applicantDegrees), round(random(15, 60)))
     applicantList.push(newApplicant)
   }
 }
@@ -330,8 +330,8 @@ function drawApplicationViewerScreen(){
     textSize(40)
     text('Application ManagHR™',50,50)
     textSize(18)
-    text(applicantList.length,24,225)
-    text(employeeList.length,24,305)
+    text(applicantList.length,8,225)
+    text(employeeList.length,8,305)
     if (applicantList.length > 0){
       acceptResume.visible(true)
       denyResume.visible(true)
