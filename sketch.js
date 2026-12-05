@@ -26,7 +26,7 @@ async function setup() {
   notificationFx = await loadSound('Notification.mp3')
   generateEmployees()
   generateEmails(5)
-  generateResumes()
+  generateResumes(8)
   createGUIFeatures()
 }
 
@@ -66,14 +66,14 @@ function createGUIFeatures(){
 }
 
 // generates random applicants
-function generateResumes(){
+function generateResumes(numApplicants){
   let letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
   let applicantNames = ['Vijay', 'Filip', 'Owen', 'Brandon', 'Babur', 'Caden', 'Blake', 'Zach', 'Austin', 'Avivir','Tom','Bob','Stephanie','Barbara','Fern','Leanne','Gerbet','Emily']
   let applicantNationalities = ['USA', 'Canada', 'UAE', 'India', 'Pakistan', 'Korea', 'Japan', 'UK', 'Germany', 'France','Brazil','Peru','Austria']
   let applicantJobs = ['Software Engineer', 'Accountant', 'Receptionist', 'Salesman', 'Cleaner', 'Dishwasher','Computer Repair','Decorator']
   let applicantEducations = ['University of Waterloo', 'University of Toronto', 'McMaster', 'Guelph', 'Harvard', 'Cornell', 'Connestoga College','MIT']
   let applicantDegrees = ['CS', 'CFM', 'Math', 'Health Science', 'Gender Studies', 'History', 'Literature', 'Nuclear Engineering','Business Technology','Mathematics']
-  for (i = 0; i < 8; i++){
+  for (i = 0; i < numApplicants; i++){
     newApplicant = new Applicant(`${random(applicantNames)} ${random(letters)}`, round(random(18,65)), random(applicantNationalities), round(random(0, 13)), random(applicantEducations), random(applicantDegrees), round(random(15, 100)))
     applicantList.push(newApplicant)
   }
@@ -87,10 +87,10 @@ function generateEmails(numberOfEmails){
     emailList.push(email) // pushing employees into email list and generating random emails
   }
 }
-
 function scheduleEmails(){
   if (millis() - lastTimeEmailSchedule >= intervalEmailSchedule) {
     generateEmails(1)
+    generateResumes(1)
     notificationFx.play();
     lastTimeEmailSchedule = millis() // reset the timer
   }
