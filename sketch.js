@@ -272,10 +272,13 @@ function drawViewEmployeeScreen(){
         fill('red')
         rect(102 + 137*(x % 4),80 + (60*(floor(x/4))),35,20)
         if (employeeList[x].pay > 0){
-          fill('red')
+          fill(255,140,0)
           rect(102 + 137*(x % 4),80 + (60*(floor(x/4))) - 20,35,20)
           fill(0,0,0)
           text('DEM',107 + 137*(x%4),95 + (60*(floor(x/4))) - 20)
+        }
+        else{
+          employeeList[x].productivity = 0
         }
         fill(0,0,0)
         text('FIRE',107 + 137*(x%4),95 + (60*(floor(x/4))))
