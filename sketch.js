@@ -1,8 +1,12 @@
+'use strict'
+
 // Setup variables
+let mailLogo
+let clicksfx
+let globeLogo
+let notificationFx
 let composing = false // bool to compose email
 let screen = 1 // tab number
-let enterMail
-let exitEmail
 let emailView = false // bool to view email
 let emailList = [] // list of emails
 let employeeList = [] // list of employees
@@ -10,14 +14,34 @@ let applicantList = [] //list of applicantList
 let doubleCheck = false // double check for employee fire or demotion flag
 let doubleCheckAction = '' // double check for employee fire or demotion action
 let selectedEmployeeIndex = 0 // index of Employee selected for firing
-let selectedEmployee; // selected employee for demotion
+let selectedEmployee // selected employee for demotion
 let emailError = '' // default email error text
 let avgProductivity = 0
-let currentEmail; // selected email
+let currentEmail // selected email
 let lastTimeEmailSchedule = 0 // schedule settings to add a random email every 60 seconds
 let intervalEmailSchedule = 60000 // schedule settings to add a random email every 60 seconds
 let timer = 0
 let errorMessage = ''
+let checkBox
+let emailReplyBox
+let replyButton
+let deleteButton
+let confirmFire
+let changeMindButton
+let acceptResume
+let denyResume
+let sendButton
+let emailBox
+let addressBox
+let emailSlider
+let viewEmployeeButton
+let exitCompose
+let composeEmailButton
+let enterMail
+let exitEmail
+let enterApplicationsButton
+let emailMESSAGE = ''
+let emailVal = -1
 // Setup functions
 async function setup() {
   // load images
@@ -25,14 +49,16 @@ async function setup() {
   clicksfx = await loadSound("mouseClick.mp3")
   globeLogo = await loadImage('Globe.png')
   notificationFx = await loadSound('Notification.mp3')
+  // call functions
   generateEmployees()
   generateEmails(5)
   generateResumes(8)
   createGUIFeatures()
+  createCanvas(550,400)
 }
 
 function generateEmployees(){
-  // pushing employees
+  // pushing default employees
   employeeList.push(new Employee("Parker C", 32, "Canada", "Janitor",10))
   employeeList.push(new Employee("Asim Z", 28, "Syria", "Accountant",25))
   employeeList.push(new Employee("Alaa A", 67, "Syria", "Taste Tester",20))
@@ -42,6 +68,7 @@ function generateEmployees(){
   employeeList.push(new Employee("Dunk", 21, "USA", "Pharmacist", 30))
 }
 
+// creates GUI features (button, text, slider etc)
 function createGUIFeatures(){
   
   checkBox = createCheckbox('Close application',false)
@@ -74,20 +101,23 @@ function generateResumes(numApplicants){
   let applicantJobs = ['Software Engineer', 'Accountant', 'Receptionist', 'Salesman', 'Cleaner', 'Dishwasher','Computer Repair','Decorator','Handyman','Supervisor']
   let applicantEducations = ['University of Waterloo', 'University of Toronto', 'McMaster', 'Guelph', 'Harvard', 'Cornell', 'Connestoga College','MIT','ETH Zurich','Oxford']
   let applicantDegrees = ['CS', 'CFM', 'Math', 'Health Science', 'Gender Studies', 'History', 'Literature', 'Nuclear Engineering','Business Technology','Mathematics','Communications']
-  for (i = 0; i < numApplicants; i++){
-    newApplicant = new Applicant(`${random(applicantNames)} ${random(letters)}`, round(random(18,65)), random(applicantNationalities), round(random(0, 13)), random(applicantEducations), random(applicantDegrees), round(random(15, 60)))
+  for (let i = 0; i < numApplicants; i++){
+    let newApplicant = new Applicant(`${random(applicantNames)} ${random(letters)}`, round(random(18,65)), random(applicantNationalities), round(random(0, 13)), random(applicantEducations), random(applicantDegrees), round(random(15, 60)))
     applicantList.push(newApplicant)
   }
 }
 
+// generates random emails
 function generateEmails(numberOfEmails){
-  emailTypes = ["Leave Request","qhwuu", "Partnership", "Complaint", "Promotion"];
+  let emailTypes = ["Leave Request","qhwuu", "Partnership", "Complaint", "Promotion"];
   for(let x = 0;x < numberOfEmails;x++){
-    employeeIndex = floor(random(0,employeeList.length));
-    email = new Email(employeeList[employeeIndex], random(this.emailTypes))
+    let employeeIndex = floor(random(0,employeeList.length));
+    let email = new Email(employeeList[employeeIndex], random(emailTypes))
     emailList.push(email) // pushing employees into email list and generating random emails
   }
 }
+
+// schedules a new email to appear in the inbox every 60 seconds
 function scheduleEmails(){
   if (millis() - lastTimeEmailSchedule >= intervalEmailSchedule) {
     generateEmails(1)
@@ -98,8 +128,8 @@ function scheduleEmails(){
 }
 
 function draw() {
-  createCanvas(550,400)
   scheduleEmails()
+  // close application
   if (!checkBox.checked()){
     background(230,230,230)
     // Dashboard
@@ -120,6 +150,8 @@ function draw() {
       drawApplicationViewerScreen()
     }
   }
+
+  // click checkbox to close application (turns background into black)
   else{
     background(0,0,0)
     enterMail.visible(false)
@@ -131,6 +163,7 @@ function draw() {
   }
 }
 
+// draws main dashboard/menu
 function drawDashboard(){
     checkBox.show()
     sendButton.visible(false)
@@ -154,6 +187,7 @@ function drawDashboard(){
     exitCompose.visible(false)
 }
 
+// draws email tab
 function drawEmailScreen(){
   let yChange = emailSlider.slider.value()
   checkBox.hide()
@@ -220,6 +254,8 @@ function drawEmailScreen(){
       addressBox.visible(true)
       sendButton.visible(true)
     }
+
+    // reply email screen
     else{
       fill(200,200,200)
       rect(0,0,550,400)
@@ -239,6 +275,7 @@ function drawEmailScreen(){
     enterApplicationsButton.visible(false)
 }
 
+// draw employee tab
 function drawViewEmployeeScreen(){
   checkBox.hide()
     viewEmployeeButton.visible(false)
@@ -257,7 +294,7 @@ function drawViewEmployeeScreen(){
         let currentTime = new Date();
         let elapsedMs = currentTime - employeeList[x].leaveStartedOn; // Difference in milliseconds
         
-        if (elapsedMs >= 10000) {
+        if (elapsedMs >= 30000) {
           console.log('works')
           employeeList[x].endLeave();
         }
@@ -319,8 +356,9 @@ function drawViewEmployeeScreen(){
     }
 }
 
+// draws resume tab
 function drawApplicationViewerScreen(){
-      checkBox.hide()
+    checkBox.hide()
     fill(200,200,200)
     rect(0,0,550,60)
     rect(0,60,80,340)
@@ -340,7 +378,7 @@ function drawApplicationViewerScreen(){
       text(applicantList[0].name,3,125)
       text('Current Application:',230,80)
       textSize(10)
-      textInfo = applicantList[0].createResume()
+      const textInfo = applicantList[0].createResume()
       text(textInfo,220,80)
     }
     else{
@@ -384,7 +422,7 @@ function composeEmail(){
 function exitComposeFunc(){
   composing = false
   emailView = false
-    clicksfx.play()
+  clicksfx.play()
 }
 // send email function
 function sendMessage(){ 
@@ -409,7 +447,7 @@ function sendMessage(){
 // select resume function
 function selectResume(){
   clicksfx.play()
-  currentApplicant = applicantList[0]
+  const currentApplicant = applicantList[0]
   employeeList.push(new Employee(currentApplicant.name, currentApplicant.age, currentApplicant.nationality, currentApplicant.jobTitle, currentApplicant.pay))
   applicantList.splice(0,1)
     
@@ -418,7 +456,6 @@ function selectResume(){
 function replyFunc(){
    emailView = false
     clicksfx.play()
-  compose = false
   if (currentEmail.currentType === 'Promotion'){
     if (emailReplyBox.textbox.value() === "yes" || emailReplyBox.textbox.value() === "Yes"){
       currentEmail.employee.handlePromotion()
@@ -441,7 +478,6 @@ function ignoreResume(){
 function deleteFunc(){
   emailView = false
   clicksfx.play()
-  compose = false
   emailList.splice(emailVal,1)
 }
 // delete employee function
@@ -455,6 +491,8 @@ function confirmFunc(){
     selectedEmployee.handleDemotion()
   }
 }
+
+// displays error message when user types in the email address in the wrong format
 function displayMessage(message){
 if(timer > 0 && composing){
   text(message,180,350)
@@ -468,19 +506,20 @@ function cancelFunc(){
 }
 // Email slider function
 function mousePressed(){
-  yChange = emailSlider.slider.value()
+  const yChange = emailSlider.slider.value()
   if(screen == 2 && !composing && !emailView){
     for(let x in emailList){
-    if (mouseX > 80 && mouseX < 440 && mouseY > yChange - (320 - 30*x) && mouseY < ((yChange - (320 - 30*x)) + 30)){
-      clicksfx.play()
-      emailView = true
-      currentEmail = emailList[x]
-      emailMESSAGE = currentEmail.getEmailBody()
-      emailVal = x
+      if (mouseX > 80 && mouseX < 440 && mouseY > yChange - (320 - 30*x) && mouseY < ((yChange - (320 - 30*x)) + 30)){
+        clicksfx.play()
+        emailView = true
+        currentEmail = emailList[x]
+        emailMESSAGE = currentEmail.getEmailBody()
+        emailVal = x
       
+      }
     }
   }
-  }
+  // confirm firing employee
   else if (screen == 3 && !doubleCheck){
     for (let x in employeeList){
       if (mouseY > 80 + (60*(floor(x/4))) && mouseY < 100 + (60*(floor(x/4))) && mouseX > 102 + ((x%4)*137) && mouseX < 137 + (x%4)*137){
@@ -489,6 +528,7 @@ function mousePressed(){
         selectedEmployeeIndex = x
         doubleCheckAction = 'fire'
       }
+        // confirm demoting employee
       else if (mouseY > 80 + (60*(floor(x/4))) - 20 && mouseY < 100 + (60*(floor(x/4))) && mouseX > 102 + ((x%4)*137) && mouseX < 137 + (x%4)*137){
         clicksfx.play()
         doubleCheck = true
