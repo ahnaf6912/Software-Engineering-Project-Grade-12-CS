@@ -16,7 +16,8 @@ let avgProductivity = 0
 let currentEmail; // selected email
 let lastTimeEmailSchedule = 0 // schedule settings to add a random email every 60 seconds
 let intervalEmailSchedule = 60000 // schedule settings to add a random email every 60 seconds
-
+let timer = 0
+let errorMessage = ''
 // Setup functions
 async function setup() {
   // load images
@@ -108,6 +109,7 @@ function draw() {
     //email screen
     else if(screen == 2){
       drawEmailScreen()
+      displayMessage(errorMessage)
     }
     //View employee progress
     else if (screen == 3){
@@ -388,7 +390,8 @@ function exitComposeFunc(){
 function sendMessage(){
   let correctAddress = addressBox.textbox.value()
   if (!correctAddress.endsWith('@gmail.com') && !correctAddress.endsWith('@HR.com') || correctAddress === "@gmail.com" || correctAddress === '@HR.com'){
-    print("Invalid Email Address")
+    timer = 200
+    errorMessage = 'Invalid Email Address'
     return
   }
   emailError = ''
@@ -447,6 +450,11 @@ function confirmFunc(){
   else if (doubleCheckAction === 'demote'){
     selectedEmployee.handleDemotion()
   }
+}
+function displayMessage(message){
+if(timer > 0 && composing){
+text(message,200,350)
+  timer -= 1
 }
 // cancel deleting employee function
 function cancelFunc(){
