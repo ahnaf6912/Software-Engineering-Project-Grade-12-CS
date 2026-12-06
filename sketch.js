@@ -387,16 +387,20 @@ function exitComposeFunc(){
     clicksfx.play()
 }
 // send email function
-function sendMessage(){
+function sendMessage(){ 
+  clicksfx.play()
   let correctAddress = addressBox.textbox.value()
   if (!correctAddress.endsWith('@gmail.com') && !correctAddress.endsWith('@HR.com') || correctAddress === "@gmail.com" || correctAddress === '@HR.com'){
-    timer = 200
-    errorMessage = 'Invalid Email Address'
+    timer = 150
+    errorMessage = 'Invalid Email Address.'
     return
   }
+  else{
+  timer = 150
+  errorMessage = 'Message Sent.'
+  }
   emailError = ''
-  clicksfx.play()
-  print('MESSAGE SENT')
+ 
   
   emailBox.textbox.value('')
   addressBox.textbox.value('')
@@ -453,7 +457,7 @@ function confirmFunc(){
 }
 function displayMessage(message){
 if(timer > 0 && composing){
-text(message,200,350)
+  text(message,180,350)
   timer -= 1
 }
 }
