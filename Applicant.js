@@ -2,12 +2,12 @@
 class Applicant extends Person{
   constructor(n, a, nat, we, e, d, pay){
     super(n, a, nat)
-    this.workExperience = we
-    this.record = random() < 0.1
-    this.education = e
-    this.degree = d
-    this.resume = this.createResume()
-    this.pay = pay
+    this.workExperience = we // work experience 
+    this.record = random() < 0.1 // 10% chance to have a criminal record
+    this.education = e // university they graduated from
+    this.degree = d // degree they hold
+    this.resume = this.createResume() // formats resume
+    this.pay = pay // requested pay
   }
 
   createResume(){
