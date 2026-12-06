@@ -456,6 +456,7 @@ if(timer > 0 && composing){
 text(message,200,350)
   timer -= 1
 }
+}
 // cancel deleting employee function
 function cancelFunc(){
   clicksfx.play()
