@@ -20,28 +20,28 @@ let avgProductivity = 0
 let currentEmail // selected email
 let lastTimeEmailSchedule = 0 // schedule settings to add a random email every 60 seconds
 let intervalEmailSchedule = 60000 // schedule settings to add a random email every 60 seconds
-let timer = 0
-let errorMessage = ''
-let checkBox
-let emailReplyBox
-let replyButton
-let deleteButton
-let confirmFire
-let changeMindButton
-let acceptResume
-let denyResume
-let sendButton
-let emailBox
-let addressBox
-let emailSlider
-let viewEmployeeButton
-let exitCompose
-let composeEmailButton
-let enterMail
-let exitEmail
-let enterApplicationsButton
-let emailMESSAGE = ''
-let emailVal = -1
+let timer = 0 // start timer
+let errorMessage = '' // blank error message
+let checkBox // checkbox
+let emailReplyBox // email reply box
+let replyButton // reply button
+let deleteButton // delete email button
+let confirmFire // confirm fire button
+let changeMindButton // change mind button
+let acceptResume // accept resume
+let denyResume // deny resume
+let sendButton // send email button
+let emailBox // email textbox
+let addressBox // email address textbox
+let emailSlider // email slider
+let viewEmployeeButton // view employees button
+let exitCompose // exit compose email button
+let composeEmailButton // compose email button
+let enterMail // enter mail button
+let exitEmail // exit mail button
+let enterApplicationsButton // enter resume viewer button
+let emailMESSAGE = '' // blank email message
+let emailVal = -1 // email value
 // Setup functions
 async function setup() {
   // load images
@@ -59,11 +59,11 @@ async function setup() {
 
 function generateEmployees(){
   // pushing default employees
-  employeeList.push(new Employee("Parker C", 32, "Canada", "Janitor",10))
+  employeeList.push(new Employee("Parker C", 32, "Canada", "Janitor",15))
   employeeList.push(new Employee("Asim Z", 28, "Syria", "Accountant",25))
   employeeList.push(new Employee("Alaa A", 67, "Syria", "Taste Tester",20))
   employeeList.push(new Employee ("Jason", 23, "USA", "Veteran", 15))
-  employeeList.push(new Employee("Lucia", 23, "USA", "Delivery Driver", 10))
+  employeeList.push(new Employee("Lucia", 23, "USA", "Delivery Driver", 15))
   employeeList.push(new Employee("Mandy", 23, "USA", "Designer", 20))
   employeeList.push(new Employee("Dunk", 21, "USA", "Pharmacist", 30))
 }
@@ -167,6 +167,7 @@ function draw() {
 function drawDashboard(){
     checkBox.show()
     sendButton.visible(false)
+    fill(0)
     textSize(45)
     text('ManagHR™',150,150)
     textSize(18)
